@@ -985,19 +985,18 @@ function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('form-name')?.value;
-    const email = document.getElementById('form-email')?.value;
-    const subject = document.getElementById('form-subject')?.value;
-    const message = document.getElementById('form-message')?.value;
+    const name = document.getElementById('form-name')?.value.trim();
+    const email = document.getElementById('form-email')?.value.trim();
+    const message = document.getElementById('form-message')?.value.trim();
+    const status = document.getElementById('contact-form-status');
 
     if (!name || !email || !message) {
       showToast('Please fill in all required fields.', 'error');
       return;
     }
 
-    // Simulate sending inquiry
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
     submitBtn.disabled = true;
@@ -1008,12 +1007,42 @@ function initContactForm() {
       </svg> Transmitting message...
     `;
 
-    setTimeout(() => {
+    if (status) {
+      status.className = 'hidden rounded-xl px-4 py-3 text-xs';
+      status.textContent = '';
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        const detail = Array.isArray(result.errors)
+          ? result.errors.map(error => error.message).join(' ')
+          : 'Please check your details and try again.';
+        throw new Error(detail);
+      }
+
+      form.reset();
+      if (status) {
+        status.className = 'rounded-xl px-4 py-3 text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
+        status.textContent = `Thank you, ${name}. Your academic inquiry has been sent successfully.`;
+      }
+      showToast('Academic inquiry sent successfully.', 'success');
+    } catch (error) {
+      if (status) {
+        status.className = 'rounded-xl px-4 py-3 text-xs bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30';
+        status.textContent = `The inquiry could not be sent. ${error.message}`;
+      }
+      showToast('Unable to send the inquiry. Please try again.', 'error');
+    } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
-      form.reset();
-      showToast(`Thank you, ${name}! Your academic inquiry has been logged.`, 'success');
-    }, 1200);
+    }
   });
 }
 
