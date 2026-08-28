@@ -9,6 +9,13 @@
   <meta name="description" content="Official academic portfolio of Dr. Moses Mefe, Senior Lecturer in the Department of Geomatics at Ahmadu Bello University, Zaria, Nigeria, specializing in GNSS, ionospheric science, geospatial machine learning, and satellite remote sensing." />
   <meta name="keywords" content="Dr Moses Mefe, Moses Mefe, ABU Zaria, Geomatics, GNSS, Ionosphere, Total Electron Content, TEC, Space Weather, Geodesy, Machine Learning, Remote Sensing" />
   <meta name="author" content="Dr. Moses Mefe" />
+  <script>
+    // Theme preference v2 intentionally ignores the legacy dark-default key.
+    // Apply a visitor's new preference before paint to prevent theme flashing.
+    if (localStorage.getItem('mefe-portfolio-theme-v2') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
   
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
@@ -51,7 +58,11 @@
   </script>
 
   <!-- Custom Styles -->
+<<<<<<< HEAD
   <link rel="stylesheet" href="css/styles.css?v=9e6476b" />
+=======
+  <link rel="stylesheet" href="css/styles.css?v=20260828-2" />
+>>>>>>> 4a7ba54 (Fix persistent light theme and cache behavior)
 
   <!-- Schema.org JSON-LD Structured Data for Academic Profiling -->
   <script type="application/ld+json">
@@ -59,7 +70,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Dr. Moses Mefe",
-    "jobTitle": "Lecturer & Academic Researcher in Geomatics",
+    "jobTitle": "Senior Lecturer in Geomatics",
     "worksFor": {
       "@type": "CollegeOrUniversity",
       "name": "Ahmadu Bello University",
@@ -1008,6 +1019,10 @@
 
   <!-- SCRIPTS -->
   <script src="js/orbit-sim.js"></script>
+<<<<<<< HEAD
   <script src="js/app.js?v=9e6476b"></script>
+=======
+  <script src="js/app.js?v=20260828-2"></script>
+>>>>>>> 4a7ba54 (Fix persistent light theme and cache behavior)
 </body>
 </html>

@@ -736,33 +736,33 @@ function initTheme() {
   const themeToggleBtn = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
   
-  // Check stored preference or system default
-  const savedTheme = localStorage.getItem('mefe-portfolio-theme');
-  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // The v2 key discards the former dark-by-default preference once.
+  const themeStorageKey = 'mefe-portfolio-theme-v2';
+  const savedTheme = localStorage.getItem(themeStorageKey);
   
-  const isDark = savedTheme ? savedTheme === 'dark' : false; // Default to the requested light theme
+  const isDark = savedTheme === 'dark';
   
   applyTheme(isDark);
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
       const currentIsDark = document.documentElement.classList.contains('dark');
-      applyTheme(!currentIsDark);
+      applyTheme(!currentIsDark, themeStorageKey);
     });
   }
 }
 
-function applyTheme(isDark) {
+function applyTheme(isDark, storageKey = 'mefe-portfolio-theme-v2') {
   const themeIcon = document.getElementById('theme-icon');
   if (isDark) {
     document.documentElement.classList.add('dark');
-    localStorage.setItem('mefe-portfolio-theme', 'dark');
+    localStorage.setItem(storageKey, 'dark');
     if (themeIcon) {
       themeIcon.innerHTML = `<svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>`;
     }
   } else {
     document.documentElement.classList.remove('dark');
-    localStorage.setItem('mefe-portfolio-theme', 'light');
+    localStorage.setItem(storageKey, 'light');
     if (themeIcon) {
       themeIcon.innerHTML = `<svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>`;
     }
